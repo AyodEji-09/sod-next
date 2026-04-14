@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Menu } from "lucide-react";
+import Image from "next/image";
 
 const routes = [
   { id: 1, name: "Home", url: "/" },
@@ -31,8 +32,20 @@ const Nav = () => {
             <div className="logo">
               <Link href={"/"}>
                 <div className="flex items-center">
-                  <img src="/images/logo.png" alt="" className="h-16" />
-                  <img src="/images/rcg.png" alt="" className="h-16" />
+                  <Image
+                    src="/images/logo.png"
+                    alt="logo"
+                    width={64}
+                    height={64}
+                    className="h-16 w-auto"
+                  />
+                  <Image
+                    src="/images/rcg.png"
+                    alt="rcg"
+                    width={64}
+                    height={64}
+                    className="h-16 w-auto"
+                  />
                 </div>
               </Link>
             </div>
@@ -71,8 +84,20 @@ const Nav = () => {
                 <div className="logo mb-6">
                   <Link href={"/"} onClick={closeDrawer}>
                     <div className="flex items-center">
-                      <img src="/images/logo.png" alt="logo" className="h-12" />
-                      <img src="/images/rcg.png" alt="rcg" className="h-12" />
+                      <Image
+                        src="/images/logo.png"
+                        alt="logo"
+                        width={48}
+                        height={48}
+                        className="h-12 w-auto"
+                      />
+                      <Image
+                        src="/images/rcg.png"
+                        alt="rcg"
+                        width={48}
+                        height={48}
+                        className="h-12 w-auto"
+                      />
                     </div>
                   </Link>
                 </div>

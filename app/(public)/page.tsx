@@ -4,6 +4,7 @@ import Itinerary from "@/components/common/itinerary";
 import MatricCard from "@/components/common/matric-card";
 import ParallaxSection from "@/components/common/parallax-section";
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 import { IoDiamondOutline, IoLogoReact } from "react-icons/io5";
 import { RiProfileLine } from "react-icons/ri";
 import { SlGraduation } from "react-icons/sl";
@@ -41,8 +42,13 @@ export default function Home() {
       </section>
       <section className="container mx-auto px-4 py-16">
         <div className="grid gap-8 md:grid-cols-2">
-          <div className="h-80 overflow-hidden">
-            <img src="/images/Pastor5.jpg" alt="" className="h-auto" />
+          <div className="relative h-80 overflow-hidden">
+            <Image
+              src="/images/Pastor5.jpg"
+              fill
+              alt="Pastor E.A. Adeboye"
+              className="object-cover"
+            />
           </div>
           <div className="space-y-2 self-center">
             <h2 className="text-2xl font-medium text-[#333] uppercase">
@@ -104,10 +110,11 @@ export default function Home() {
       </section>
       <section className="relative py-16">
         <div className="absolute inset-0 overflow-hidden">
-          <img
+          <Image
             src="/images/bg_4.jpg.webp"
-            className="h-full w-full object-cover object-center"
-            alt=""
+            fill
+            className="object-cover object-center"
+            alt="Background"
           />
         </div>
         <div className="absolute inset-0 overflow-hidden bg-[#372675] opacity-70"></div>

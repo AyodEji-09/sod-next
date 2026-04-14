@@ -1,4 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
+import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa";
+import { GrLinkedinOption } from "react-icons/gr";
 
 const Footer = () => {
   return (
@@ -8,8 +11,20 @@ const Footer = () => {
           <div className="logo">
             <Link href={"/"}>
               <div className="flex items-center">
-                <img src="/images/logo.png" alt="" className="h-16" />
-                <img src="/images/rcg.png" alt="" className="h-16" />
+                <Image
+                  src="/images/logo.png"
+                  alt="logo"
+                  width={64}
+                  height={64}
+                  className="h-16 w-auto"
+                />
+                <Image
+                  src="/images/rcg.png"
+                  alt="rcg"
+                  width={64}
+                  height={64}
+                  className="h-16 w-auto"
+                />
               </div>
             </Link>
           </div>
@@ -34,10 +49,18 @@ const Footer = () => {
               Follow us on socials
             </h1>
             <div className="flex items-center gap-4 text-white">
-              <Link href="">{/* <FaFacebookF /> */}</Link>
-              <Link href="">{/* <FaInstagram /> */}</Link>
-              <Link href="">{/* <GrLinkedinOption /> */}</Link>
-              <Link href="">{/* <FaYoutube /> */}</Link>
+              <Link href="">
+                <FaFacebookF />
+              </Link>
+              <Link href="">
+                <FaInstagram />
+              </Link>
+              <Link href="">
+                <GrLinkedinOption />
+              </Link>
+              <Link href="">
+                <FaYoutube />
+              </Link>
             </div>
           </div>
         </div>

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const Hero = ({
   title,
   tit,
@@ -20,9 +22,10 @@ const Hero = ({
       {variant === "main" && (
         <div className="relative flex min-h-screen items-center justify-center">
           <div className="absolute inset-0 overflow-hidden">
-            <img
+            <Image
               src={link || `/images/${bg}`}
-              alt=""
+              alt="background"
+              fill
               className="h-full w-full object-cover"
             />
           </div>
@@ -45,11 +48,12 @@ const Hero = ({
         </div>
       )}
       {variant === "sub" && (
-        <div className="relative py-52">
+        <div className="relative flex min-h-screen items-center justify-center">
           <div className="absolute inset-0 overflow-hidden">
-            <img
+            <Image
               src={link || `/images/${bg}`}
-              alt=""
+              alt="background"
+              fill
               className="h-full w-full object-cover"
             />
           </div>
