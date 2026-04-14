@@ -37,11 +37,7 @@ export default function CustomInput<T extends FieldValues>({
       control={form.control}
       name={name}
       render={({ field, fieldState }) => (
-        <Field
-          orientation="vertical"
-          className="grid gap-2"
-          data-invalid={fieldState.invalid}
-        >
+        <Field orientation="vertical" className="grid gap-2">
           <FieldLabel htmlFor={field.name} className="font-medium">
             {label}
           </FieldLabel>
@@ -49,8 +45,7 @@ export default function CustomInput<T extends FieldValues>({
             <Select onValueChange={field.onChange} defaultValue={field.value}>
               <SelectTrigger
                 id={field.name}
-                aria-invalid={fieldState.invalid}
-                className="focus-visible:ring-ring/0 h-auto! border-[#E4E4E4]! bg-transparent! p-3 shadow-none aria-invalid:ring-0"
+                className="focus-visible:ring-ring/0 h-auto! border-[#E4E4E4]! bg-transparent! p-3 shadow-none"
               >
                 <SelectValue placeholder={placeholder} />
               </SelectTrigger>
@@ -67,11 +62,10 @@ export default function CustomInput<T extends FieldValues>({
               id={field.name}
               type={type}
               placeholder={placeholder}
-              className="focus-visible:ring-ring/0 h-auto border-[#E4E4E4]! bg-transparent! p-3 text-base shadow-none aria-invalid:ring-0"
+              className="focus-visible:ring-ring/0 h-auto border-[#E4E4E4]! bg-transparent! p-3 text-base shadow-none"
               autoComplete={
                 name === "password" ? "current-password" : undefined
               }
-              aria-invalid={fieldState.invalid}
               {...field}
             />
           )}
