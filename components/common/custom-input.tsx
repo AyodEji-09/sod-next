@@ -22,6 +22,7 @@ interface CustomInputProps<T extends FieldValues> {
   type: InputType;
   placeholder?: string;
   options?: { label: string; value: string }[];
+  disabled?: boolean;
 }
 
 export default function CustomInput<T extends FieldValues>({
@@ -31,6 +32,7 @@ export default function CustomInput<T extends FieldValues>({
   type,
   placeholder,
   options,
+  disabled,
 }: CustomInputProps<T>) {
   return (
     <Controller
@@ -42,7 +44,11 @@ export default function CustomInput<T extends FieldValues>({
             {label}
           </FieldLabel>
           {type === "select" ? (
-            <Select onValueChange={field.onChange} defaultValue={field.value}>
+            <Select
+              onValueChange={field.onChange}
+              value={field.value || undefined}
+              disabled={disabled}
+            >
               <SelectTrigger
                 id={field.name}
                 className="focus-visible:ring-ring/0 h-auto! border-[#E4E4E4]! bg-transparent! p-3 shadow-none"
@@ -62,6 +68,7 @@ export default function CustomInput<T extends FieldValues>({
               id={field.name}
               type={type}
               placeholder={placeholder}
+              disabled={disabled}
               className="focus-visible:ring-ring/0 h-auto border-[#E4E4E4]! bg-transparent! p-3 text-base shadow-none"
               autoComplete={
                 name === "password" ? "current-password" : undefined

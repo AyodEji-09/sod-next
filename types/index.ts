@@ -10,6 +10,14 @@ export interface User {
   updatedAt: string;
 }
 
+export interface Center {
+  _id: string;
+  name: string;
+  address?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export interface Payment {
   _id: string;
   userId: string;

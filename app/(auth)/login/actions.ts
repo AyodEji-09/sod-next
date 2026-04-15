@@ -7,8 +7,8 @@ import { createSession, deleteSession } from "@/lib/session";
 import { redirect } from "next/navigation";
 
 export const login = async (
-  payload: SignInType
-): Promise<{ success?: boolean; error?: string }> => {
+  payload: SignInType,
+): Promise<{ success?: boolean; error?: string; status?: number }> => {
   try {
     const { data } = await API.post("/auth/login", payload);
 
@@ -23,7 +23,8 @@ export const login = async (
     const err = error as AxiosError<{ message: string }>;
     const message =
       err.response?.data?.message || err.message || "Login failed";
-    return { error: message };
+    const status = err.response?.status;
+    return { error: message, status };
   }
 };
 

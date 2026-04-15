@@ -3,21 +3,19 @@
 import { API } from "@/lib/axios";
 import { SignUpType } from "@/lib/schemas/auth-schema";
 import { AxiosError } from "axios";
-import { createSession } from "@/lib/session";
 
 export const register = async (
   payload: SignUpType,
 ): Promise<{ success?: boolean; error?: string }> => {
   try {
-    const { data } = await API.post("/auth/register", payload);
+    const { center, ...rest } = payload;
 
-    const token = data.token || data.data?.token;
-    if (token) {
-      await createSession(token);
-      return { success: true };
-    } else {
-      return { error: "No token received from server" };
-    }
+    await API.post("/auth/register", {
+      ...rest,
+      centerId: center,
+    });
+
+    return { success: true };
   } catch (error) {
     const err = error as AxiosError<{ message: string }>;
     const message =
