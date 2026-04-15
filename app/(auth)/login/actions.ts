@@ -3,7 +3,7 @@
 import { API } from "@/lib/axios";
 import { SignInType } from "@/lib/schemas/auth-schema";
 import { AxiosError } from "axios";
-import { createSession } from "@/lib/session";
+import { createSession, deleteSession } from "@/lib/session";
 import { redirect } from "next/navigation";
 
 export const login = async (payload: SignInType) => {
@@ -24,4 +24,9 @@ export const login = async (payload: SignInType) => {
   }
 
   redirect("/dashboard");
+};
+
+export const logout = async () => {
+  await deleteSession();
+  redirect("/login");
 };

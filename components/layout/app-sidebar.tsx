@@ -7,6 +7,7 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarFooter,
 } from "@/components/ui/sidebar";
 import {
   BookOpen,
@@ -15,9 +16,11 @@ import {
   Users,
   Settings,
   GraduationCap,
+  LogOut,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { logout } from "@/app/(auth)/login/actions";
 
 type Role = "admin" | "coordinator" | "user";
 
@@ -93,6 +96,18 @@ export function AppSidebar({ role = "user" }: AppSidebarProps) {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <form action={logout}>
+              <SidebarMenuButton tooltip="Logout" type="submit">
+                <LogOut className="h-4 w-4" />
+                <span>Logout</span>
+              </SidebarMenuButton>
+            </form>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
     </Sidebar>
   );
 }
