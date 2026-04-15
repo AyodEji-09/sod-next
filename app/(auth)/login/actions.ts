@@ -6,13 +6,16 @@ import { AxiosError } from "axios";
 import { createSession, deleteSession } from "@/lib/session";
 import { redirect } from "next/navigation";
 
-export const login = async (payload: SignInType) => {
+export const login = async (
+  payload: SignInType
+): Promise<{ success?: boolean; error?: string }> => {
   try {
     const { data } = await API.post("/auth/login", payload);
 
     const token = data.token || data.data?.token;
     if (token) {
       await createSession(token);
+      return { success: true };
     } else {
       return { error: "No token received from server" };
     }
@@ -22,8 +25,6 @@ export const login = async (payload: SignInType) => {
       err.response?.data?.message || err.message || "Login failed";
     return { error: message };
   }
-
-  redirect("/dashboard");
 };
 
 export const logout = async () => {

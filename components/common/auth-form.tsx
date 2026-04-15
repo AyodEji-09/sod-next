@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Resolver, useForm } from "react-hook-form";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -17,6 +18,7 @@ import { login } from "@/app/(auth)/login/actions";
 import { register } from "@/app/(auth)/register/actions";
 
 export default function AuthForm({ type }: { type: "sign-in" | "sign-up" }) {
+  const router = useRouter();
   const form = useForm<z.infer<typeof signUpSchema>>({
     resolver: zodResolver(
       type === "sign-in" ? signInSchema : signUpSchema,
@@ -39,6 +41,8 @@ export default function AuthForm({ type }: { type: "sign-in" | "sign-up" }) {
         const res = await login(values);
         if (res?.error) {
           toast.error(res.error);
+        } else if (res?.success) {
+          router.push("/dashboard");
         }
       } catch (error) {
         console.error("Error signing in:", error);
@@ -51,6 +55,8 @@ export default function AuthForm({ type }: { type: "sign-in" | "sign-up" }) {
         const res = await register(values);
         if (res?.error) {
           toast.error(res.error);
+        } else if (res?.success) {
+          router.push("/dashboard");
         }
       } catch (error) {
         console.error("Error signing up:", error);

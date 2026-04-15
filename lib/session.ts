@@ -1,6 +1,7 @@
 import "server-only";
 
 import { cookies } from "next/headers";
+import { User } from "@/types";
 
 export async function createSession(token: string) {
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days
@@ -24,6 +25,29 @@ export async function verifySession() {
   }
 
   return token;
+}
+
+export async function getUser(): Promise<User | null> {
+  const token = await verifySession();
+  if (!token) return null;
+
+  try {
+    const baseURL = process.env.BASE_URL || "http://localhost:5000/api/v1";
+    const res = await fetch(`${baseURL}/user`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      next: { revalidate: 60 }, // Optional caching
+    });
+
+    if (!res.ok) return null;
+
+    const json = await res.json();
+    return json.data || json.user || json;
+  } catch (error) {
+    console.error("Failed to fetch user in session", error);
+    return null;
+  }
 }
 
 export async function deleteSession() {

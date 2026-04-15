@@ -1,6 +1,5 @@
 import axios from "axios";
 
 export const API = axios.create({
-  // Use absolute URL on the server, relative /api path on the client
-  baseURL: typeof window === "undefined" ? process.env.BASE_URL : "/api",
+  baseURL: process.env.BASE_URL || "http://localhost:5000/api/v1",
 });

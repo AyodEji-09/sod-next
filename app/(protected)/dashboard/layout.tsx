@@ -1,13 +1,17 @@
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { getUser } from "@/lib/session";
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const userRole = "user";
+  const user = await getUser();
+  const userRole = user?.type || "user";
+  const firstName = user?.firstName || "Guest";
+  const initial = firstName.charAt(0).toUpperCase();
 
   return (
     <TooltipProvider>
@@ -23,7 +27,7 @@ export default function DashboardLayout({
               </div>
               <div className="flex items-center gap-4">
                 <div className="bg-primary/10 text-primary flex h-8 w-8 items-center justify-center rounded-full font-medium">
-                  A
+                  {initial}
                 </div>
               </div>
             </header>

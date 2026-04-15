@@ -4,15 +4,17 @@ import { API } from "@/lib/axios";
 import { SignUpType } from "@/lib/schemas/auth-schema";
 import { AxiosError } from "axios";
 import { createSession } from "@/lib/session";
-import { redirect } from "next/navigation";
 
-export const register = async (payload: SignUpType) => {
+export const register = async (
+  payload: SignUpType,
+): Promise<{ success?: boolean; error?: string }> => {
   try {
     const { data } = await API.post("/auth/register", payload);
 
     const token = data.token || data.data?.token;
     if (token) {
       await createSession(token);
+      return { success: true };
     } else {
       return { error: "No token received from server" };
     }
@@ -22,6 +24,4 @@ export const register = async (payload: SignUpType) => {
       err.response?.data?.message || err.message || "Registration failed";
     return { error: message };
   }
-
-  redirect("/dashboard");
 };
