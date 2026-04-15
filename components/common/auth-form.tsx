@@ -2,8 +2,7 @@
 
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { useRouter } from "next/navigation";
+import { Resolver, useForm } from "react-hook-form";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
 
@@ -11,18 +10,17 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 
-import { authSchema } from "@/lib/schemas/auth-schema";
+import { signInSchema, signUpSchema } from "@/lib/schemas/auth-schema";
 
 import CustomInput from "@/components/common/custom-input";
-import { AxiosError } from "axios";
-// import { signIn, signUp } from "@/lib/actions/auth";
+import { login } from "@/app/(auth)/login/actions";
+import { register } from "@/app/(auth)/register/actions";
 
 export default function AuthForm({ type }: { type: "sign-in" | "sign-up" }) {
-  const router = useRouter();
-  const formSchema = authSchema(type);
-
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<z.infer<typeof signUpSchema>>({
+    resolver: zodResolver(
+      type === "sign-in" ? signInSchema : signUpSchema,
+    ) as unknown as Resolver<z.infer<typeof signUpSchema>>,
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -30,31 +28,33 @@ export default function AuthForm({ type }: { type: "sign-in" | "sign-up" }) {
       email: "",
       password: "",
       center: "",
-    } as z.infer<typeof formSchema>,
+    },
   });
 
   const { isSubmitting } = form.formState;
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+  const onSubmit = async (values: z.infer<typeof signUpSchema>) => {
     if (type === "sign-in") {
       try {
-        // await signIn(values);
-        router.push("/dashboard");
+        const res = await login(values);
+        if (res?.error) {
+          toast.error(res.error);
+        }
       } catch (error) {
         console.error("Error signing in:", error);
-        const err = error as AxiosError<{ message: string }>;
-        toast.error(err.response?.data?.message || "An error occurred.");
+        toast.error("An unexpected error occurred.");
       }
     }
 
     if (type === "sign-up") {
       try {
-        // await signUp(values);
-        router.push("/dashboard");
+        const res = await register(values);
+        if (res?.error) {
+          toast.error(res.error);
+        }
       } catch (error) {
         console.error("Error signing up:", error);
-        const err = error as AxiosError<{ message: string }>;
-        toast.error(err.response?.data?.message || "An error occurred.");
+        toast.error("An unexpected error occurred.");
       }
     }
   };
