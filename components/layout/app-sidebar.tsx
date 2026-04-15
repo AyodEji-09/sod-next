@@ -85,9 +85,11 @@ export function AppSidebar({ role = "user" }: AppSidebarProps) {
               {links.map((link) => (
                 <SidebarMenuItem key={link.href}>
                   <SidebarMenuButton tooltip={link.title} asChild>
-                    <Link href={link.href} className="flex items-center gap-2">
-                      <link.icon className="h-4 w-4" />
-                      <span>{link.title}</span>
+                    <Link href={link.href}>
+                      <div className="flex items-center gap-2">
+                        <link.icon className="h-4 w-4" />
+                        <span>{link.title}</span>
+                      </div>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
